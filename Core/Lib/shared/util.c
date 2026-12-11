@@ -20,6 +20,11 @@ volatile uint16_t adc1_buf[ADC1_CHANNEL_COUNT];
 volatile uint16_t adc2_buf[ADC2_CHANNEL_COUNT];
 
 bool adc_inputs_start(void) {
+    bool check_me2 = hadc2.Instance == ADC2;
+    bool check_me1 = hadc1.Instance == ADC1;
+
+
+
     if (HAL_ADCEx_Calibration_Start(&hadc1, ADC_SINGLE_ENDED) != HAL_OK) {
         return false;
     }
@@ -31,6 +36,8 @@ bool adc_inputs_start(void) {
     if (HAL_ADC_Start_DMA(&hadc1, (uint32_t *)adc1_buf, ADC1_CHANNEL_COUNT) != HAL_OK) {
         return false;
     }
+    
+    HAL_Delay(1000);
 
     if (HAL_ADC_Start_DMA(&hadc2, (uint32_t *)adc2_buf, ADC2_CHANNEL_COUNT) != HAL_OK) {
         return false;

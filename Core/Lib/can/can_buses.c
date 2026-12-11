@@ -13,12 +13,12 @@ extern "C" {
 void can_buses_init(void) {
     can_bus_init(&DataCAN, &hfdcan2);
     can_bus_init(&MotorCAN, &hfdcan3);
-    if (!can_bus_start(&DataCAN, 0)) {
+    if (!can_bus_start(&DataCAN)) {
         Error_Handler();
     }
     PRINTF("DataCAN initialized\n\n");
 
-    if (!can_bus_start(&MotorCAN, 1)) {
+    if (!can_bus_start(&MotorCAN)) {
         Error_Handler();
     }
     PRINTF("MotorCAN initialized\n\n");

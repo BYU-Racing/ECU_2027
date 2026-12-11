@@ -8,7 +8,7 @@ void can_bus_init(CanBus *bus, FDCAN_HandleTypeDef *hfdcan){
     bus->rx_overflow = 0;
 }
 
-bool can_bus_start(CanBus *bus, bool activate_interrupts){
+bool can_bus_start(CanBus *bus){
     // Accepts unknown IDs and places them in RX FIFO 0
     if (HAL_FDCAN_ConfigGlobalFilter(bus->hfdcan, FDCAN_ACCEPT_IN_RX_FIFO0, FDCAN_ACCEPT_IN_RX_FIFO0, FDCAN_REJECT_REMOTE, FDCAN_REJECT_REMOTE) != HAL_OK) {
         return false;
@@ -20,7 +20,7 @@ bool can_bus_start(CanBus *bus, bool activate_interrupts){
     }
 
     // Enables the interrupt for new messages
-    if (activate_interrupts && HAL_FDCAN_ActivateNotification(bus->hfdcan, FDCAN_IT_RX_FIFO0_NEW_MESSAGE, 0) != HAL_OK) {
+    if (HAL_FDCAN_ActivateNotification(bus->hfdcan, FDCAN_IT_RX_FIFO0_NEW_MESSAGE, 0) != HAL_OK) {
         return false;
     }
 
